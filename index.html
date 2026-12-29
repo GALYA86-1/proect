@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Управлінський проєкт • Заступник директора з навчальної роботи (цифрового розвитку)</title>
+
+    <!-- Google Fonts: чистий гротеск Inter для максимальної читабельності -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Roboto', 'Arial', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* =====================================================================
+           ФІРМОВА ЧОРНО-ЖОВТА ПАЛІТРА (ВИСОКИЙ КОНТРАСТ)
+           Фон: #0A0A0A / #141414 | Акцент: #FFD600 | Текст: #FFFFFF / #FFF3A1
+           ===================================================================== */
+        :root {
+            --bg-main: #0A0A0A;
+            --bg-surface: #141414;
+            --bg-card: #1A1A1A;
+            --accent: #FFD600;
+            --accent-soft: #FFF3A1;
+            --text-main: #FFFFFF;
+            --text-muted: #E5E5E5;
+            --border-subtle: #3A3A3A;
+        }
+
+        html {
+            font-size: 17px;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: 'Inter', 'Roboto', Arial, sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Чіткий фокус для навігації з клавіатури */
+        :focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 3px;
+            border-radius: 6px;
+        }
+
+        /* Стиль активної підсвітки картки або розділу при навігації */
+        .nav-target {
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+        }
+
+        .nav-target.is-active-element {
+            border-color: var(--accent) !important;
+            box-shadow: 0 0 0 3px var(--accent), 0 12px 32px rgba(255, 214, 0, 0.18);
+            background-color: #1F1D0E !important;
+        }
+
+        /* Фірмові кнопки */
+        .btn-accent {
+            background-color: var(--accent);
+            color: #0A0A0A;
+            border: 2px solid var(--accent);
+            font-weight: 800;
+        }
+        .btn-accent:hover {
+            background-color: #FFE44D;
+            border-color: #FFE44D;
+        }
+
+        .btn-outline {
+            background-color: #141414;
+            color: var(--accent);
+            border: 2px solid var(--accent);
+            font-weight: 700;
+        }
+        .btn-outline:hover {
+            background-color: var(--accent);
+            color: #0A0A0A;
+        }
+
+        .btn-nav-pill {
+            background-color: #1A1A1A;
+            color: #FFFFFF;
+            border: 1.5px solid #444444;
+            font-weight: 700;
+        }
+        .btn-nav-pill:hover,
+        .btn-nav-pill.is-current-section {
+            background-color: var(--accent);
+            color: #0A0A0A;
+            border-color: var(--accent);
+        }
+
+        /* Акцентна лінія блоку тифлофокусу */
+        .typhlo-block {
+            border-left: 5px solid var(--accent);
+            background-color: #111111;
+        }
+    </style>
+</head>
+<body class="min-h-screen antialiased pb-24">
+
+    <main id="main-content">
+        <!-- 1. ВСТУПНА ПРЕЗЕНТАЦІЙНА СЕКЦІЯ (HERO) -->
+        <section id="directions" class="bg-[#0A0A0A] border-b-2 border-[#FFD600] py-12 sm:py-16 lg:py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-5xl">
+                    <!-- Бейдж закладу та ролі автора -->
+                    <div class="inline-flex flex-wrap items-center gap-2 px-4 py-2 rounded-lg bg-[#141414] border-2 border-[#FFD600] text-[#FFD600] font-extrabold text-sm sm:text-base mb-6">
+                        <span>Вигодська спеціальна школа Івано-Франківської обласної ради</span>
+                        <span class="hidden sm:inline text-white" aria-hidden="true">|</span>
+                        <span class="text-[#FFF3A1]">Заступник директора з навчальної роботи (цифрового розвитку)</span>
+                    </div>
+
+                    <!-- Головна назва управлінського проєкту -->
+                    <h1 class="font-black text-2xl sm:text-4xl lg:text-[2.65rem] leading-tight text-[#FFD600] mb-6">
+                        «Впровадження в роботу освітнього закладу засобів ІТ-простору як джерела неперервного розвитку інформаційно-цифрової компетентності учасників освітнього процесу»
+                    </h1>
+
+                    <!-- Вступна анотація проєктного бачення -->
+                    <p class="text-lg sm:text-xl text-white font-medium leading-relaxed max-w-4xl mb-8">
+                        Стратегічне бачення управлінського проєкту — сформувати у Вигодській спеціальній школі єдину, доступну та стійку цифрову екосистему, у якій сучасні інформаційні технології й тифлотехнічні рішення працюють як єдиний інструмент підвищення якості освіти, самостійності дітей із порушенням зору, професійної ефективності педагогів і прозорої комунікації з батьками.
+                    </p>
+
+                    <!-- Вбудований блок ключових навігаційних кнопок швидкого переходу -->
+                    <div class="flex flex-wrap items-center gap-3 pt-2" aria-label="Швидкий перехід до розділів">
+                        <a href="#tasks" class="btn-accent px-5 py-3 rounded-xl text-sm sm:text-base inline-flex items-center gap-2">
+                            <span>13 завдань проєкту</span>
+                        </a>
+                        <a href="#principles" class="btn-outline px-5 py-3 rounded-xl text-sm sm:text-base">
+                            Тифлопринципи
+                        </a>
+                        <a href="#roadmap" class="btn-outline px-5 py-3 rounded-xl text-sm sm:text-base">
+                            Дорожня карта
+                        </a>
+                        <a href="#kpi" class="btn-outline px-5 py-3 rounded-xl text-sm sm:text-base">
+                            Очікувані результати
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. УСІ 13 ЗАВДАНЬ ПРОЄКТУ (ВІДРАЗУ ВІДКРИТІ) -->
+        <section id="tasks" class="bg-[#141414] border-b-2 border-[#3A3A3A] py-12 sm:py-16" aria-labelledby="tasks-heading">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-10 max-w-4xl">
+                    <p class="text-[#FFD600] font-extrabold uppercase tracking-wider text-sm mb-2">
+                        Операційні напрями реалізації
+                    </p>
+                    <h2 id="tasks-heading" class="font-black text-2xl sm:text-4xl text-white mb-4">
+                        13 завдань управлінського проєкту
+                    </h2>
+                    <p class="text-base sm:text-lg text-[#E5E5E5] font-medium">
+                        В процесі роботи над управлінським проєктом працюю над вивченням і реалізацією наступних завдань. Усі картки відкриті та містять управлінський тифлофокус адаптації для школи для дітей з порушенням зору.
+                    </p>
+                </div>
+
+                <!-- Сітка всіх 13 завдань (генерується одразу повністю відкритою) -->
+                <div id="tasks-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Картки вставляються через JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. ТИФЛОТЕХНІЧНІ ПРИНЦИПИ ІТ-ПРОСТОРУ ЗАКЛАДУ -->
+        <section id="principles" class="bg-[#0A0A0A] border-b-2 border-[#3A3A3A] py-12 sm:py-16" aria-labelledby="principles-heading">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-10 max-w-4xl">
+                    <p class="text-[#FFD600] font-extrabold uppercase tracking-wider text-sm mb-2">
+                        Стандарти доступності закладу
+                    </p>
+                    <h2 id="principles-heading" class="font-black text-2xl sm:text-4xl text-white mb-3">
+                        Тифлотехнічні принципи ІТ-простору закладу
+                    </h2>
+                    <p class="text-base sm:text-lg text-[#E5E5E5] font-medium">
+                        Чотири базові принципи, на яких ґрунтується впровадження кожного цифрового сервісу, навчального матеріалу та управлінського рішення.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <article tabindex="0" data-nav-label="Тифлопринцип 1: Універсальний дизайн та високий контраст" class="nav-target p-7 rounded-2xl bg-[#1A1A1A] border-2 border-[#3A3A3A]">
+                        <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-[#FFD600] text-[#0A0A0A] font-black text-xl mb-4" aria-hidden="true">01</div>
+                        <h3 class="font-black text-xl sm:text-2xl text-[#FFD600] mb-3">
+                            Універсальний дизайн та високий контраст
+                        </h3>
+                        <p class="text-base text-[#E5E5E5] font-medium leading-relaxed">
+                            Єдині шаблони навчальних і управлінських документів із контрастним оформленням, чітким гротескним шрифтом, достатніми міжрядковими інтервалами та відсутністю візуального перевантаження.
+                        </p>
+                    </article>
+
+                    <article tabindex="0" data-nav-label="Тифлопринцип 2: Мультисенсорна подача навчального контенту" class="nav-target p-7 rounded-2xl bg-[#1A1A1A] border-2 border-[#3A3A3A]">
+                        <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-[#FFD600] text-[#0A0A0A] font-black text-xl mb-4" aria-hidden="true">02</div>
+                        <h3 class="font-black text-xl sm:text-2xl text-[#FFD600] mb-3">
+                            Мультисенсорна подача контенту
+                        </h3>
+                        <p class="text-base text-[#E5E5E5] font-medium leading-relaxed">
+                            Системне поєднання візуальних, аудіальних і тактильних каналів сприйняття: аудіосупровід, тифлокоментування презентацій і відеоуроків, озвучені цифрові інструкції та рельєфно-графічні матеріали.
+                        </p>
+                    </article>
+
+                    <article tabindex="0" data-nav-label="Тифлопринцип 3: Сумісність зі скрінрідерами та клавіатурне керування" class="nav-target p-7 rounded-2xl bg-[#1A1A1A] border-2 border-[#3A3A3A]">
+                        <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-[#FFD600] text-[#0A0A0A] font-black text-xl mb-4" aria-hidden="true">03</div>
+                        <h3 class="font-black text-xl sm:text-2xl text-[#FFD600] mb-3">
+                            Сумісність зі скрінрідерами та клавіатурне керування
+                        </h3>
+                        <p class="text-base text-[#E5E5E5] font-medium leading-relaxed">
+                            Логічна семантична структура файлів і платформ, текстові альтернативи до зображень, повна підтримка екранних зчитувачів (NVDA, TalkBack, VoiceOver) та навігація без використання миші.
+                        </p>
+                    </article>
+
+                    <article tabindex="0" data-nav-label="Тифлопринцип 4: Індивідуальна адаптація та електронна лупа" class="nav-target p-7 rounded-2xl bg-[#1A1A1A] border-2 border-[#3A3A3A]">
+                        <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-[#FFD600] text-[#0A0A0A] font-black text-xl mb-4" aria-hidden="true">04</div>
+                        <h3 class="font-black text-xl sm:text-2xl text-[#FFD600] mb-3">
+                            Індивідуальна адаптація під зорові потреби
+                        </h3>
+                        <p class="text-base text-[#E5E5E5] font-medium leading-relaxed">
+                            Гнучке налаштування масштабу, роботи електронної лупи, голосового введення та темпу опанування матеріалу відповідно до індивідуальних особливостей зору кожного учня.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. УПРАВЛІНСЬКА ДОРОЖНЯ КАРТА ВПРОВАДЖЕННЯ (4 ЕТАПИ) -->
+        <section id="roadmap" class="bg-[#141414] border-b-2 border-[#3A3A3A] py-12 sm:py-16" aria-labelledby="roadmap-heading">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-10 max-w-4xl">
+                    <p class="text-[#FFD600] font-extrabold uppercase tracking-wider text-sm mb-2">
+                        План управлінських дій
+                    </p>
+                    <h2 id="roadmap-heading" class="font-black text-2xl sm:text-4xl text-white mb-3">
+                        Управлінська дорожня карта впровадження
+                    </h2>
+                    <p class="text-base sm:text-lg text-[#E5E5E5] font-medium">
+                        Чотири послідовні етапи трансформації цифрового середовища Вигодської спеціальної школи.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <article tabindex="0" data-nav-label="Етап 1: Діагностика та інфраструктура" class="nav-target p-6 rounded-2xl bg-[#1A1A1A] border-2 border-[#3A3A3A] flex flex-col">
+                        <span class="font-black text-sm uppercase tracking-wider text-[#FFD600] mb-2">Етап 01</span>
+                        <h3 class="font-black text-xl text-white mb-3">Діагностика та інфраструктура</h3>
+                        <p class="text-sm sm:text-base text-[#E5E5E5] font-medium leading-relaxed">
+                            Аудит наявного ІТ-обладнання, ліцензійного ПЗ, тифлотехнічних засобів та рівня цифрової компетентності педагогів, учнів і батьків.
+                        </p>
+                    </article>
+
+                    <article tabindex="0" data-nav-label="Етап 2: Методична підготовка" class="nav-target p-6 rounded-2xl bg-[#1A1A1A] border-2 border-[#3A3A3A] flex flex-col">
+                        <span class="font-black text-sm uppercase tracking-wider text-[#FFD600] mb-2">Етап 02</span>
+                        <h3 class="font-black text-xl text-white mb-3">Методична підготовка</h3>
+                        <p class="text-sm sm:text-base text-[#E5E5E5] font-medium leading-relaxed">
+                            Навчання педагогів роботі з доступними шаблонами документів, тифлокоментуванням, платформою «Мрія», Microsoft Teams та хмарними сервісами.
+                        </p>
+                    </article>
+
+                    <article tabindex="0" data-nav-label="Етап 3: Інтеграція в освітній процес" class="nav-target p-6 rounded-2xl bg-[#1A1A1A] border-2 border-[#3A3A3A] flex flex-col">
+                        <span class="font-black text-sm uppercase tracking-wider text-[#FFD600] mb-2">Етап 03</span>
+                        <h3 class="font-black text-xl text-white mb-3">Інтеграція в освітній процес</h3>
+                        <p class="text-sm sm:text-base text-[#E5E5E5] font-medium leading-relaxed">
+                            Системне впровадження змішаного навчання, адаптованих STEM-проєктів, озвучених віртуальних лабораторій та єдиної цифрової бібліотеки.
+                        </p>
+                    </article>
+
+                    <article tabindex="0" data-nav-label="Етап 4: Моніторинг та масштабування" class="nav-target p-6 rounded-2xl bg-[#1A1A1A] border-2 border-[#3A3A3A] flex flex-col">
+                        <span class="font-black text-sm uppercase tracking-wider text-[#FFD600] mb-2">Етап 04</span>
+                        <h3 class="font-black text-xl text-white mb-3">Моніторинг та масштабування</h3>
+                        <p class="text-sm sm:text-base text-[#E5E5E5] font-medium leading-relaxed">
+                            Оцінка якості навчання, збір зворотного зв'язку від учасників освітнього процесу, коригування стратегії та поширення кращих практик закладу.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. КЛЮЧОВІ РЕЗУЛЬТАТИ (KPI) ДЛЯ УЧАСНИКІВ ОСВІТНЬОГО ПРОЦЕСУ -->
+        <section id="kpi" class="bg-[#0A0A0A] py-12 sm:py-16" aria-labelledby="kpi-heading">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-10 max-w-4xl">
+                    <p class="text-[#FFD600] font-extrabold uppercase tracking-wider text-sm mb-2">
+                        Вимірюваний ефект проєкту
+                    </p>
+                    <h2 id="kpi-heading" class="font-black text-2xl sm:text-4xl text-white mb-3">
+                        Ключові результати (KPI) для учасників освітнього процесу
+                    </h2>
+                    <p class="text-base sm:text-lg text-[#E5E5E5] font-medium">
+                        Очікувані якісні та кількісні зміни для кожної цільової групи нашої шкільної спільноти.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <article tabindex="0" data-nav-label="KPI: Учні" class="nav-target p-7 rounded-2xl bg-[#1A1A1A] border-2 border-[#3A3A3A]">
+                        <h3 class="font-black text-xl sm:text-2xl text-[#FFD600] mb-3">Учні</h3>
+                        <ul class="space-y-2.5 text-base text-[#E5E5E5] font-medium list-disc pl-5">
+                            <li>Впевнене володіння скрінрідерами, електронною лупою, голосовим введенням і клавіатурними комбінаціями.</li>
+                            <li>Рівноправний доступ до аудіокниг, онлайн-бібліотек, адаптованих тестів та віртуальних лабораторій.</li>
+                            <li>Зростання навчальної самостійності, мотивації та цифрової безпеки під час онлайн-роботи.</li>
+                        </ul>
+                    </article>
+
+                    <article tabindex="0" data-nav-label="KPI: Педагоги" class="nav-target p-7 rounded-2xl bg-[#1A1A1A] border-2 border-[#3A3A3A]">
+                        <h3 class="font-black text-xl sm:text-2xl text-[#FFD600] mb-3">Педагоги</h3>
+                        <ul class="space-y-2.5 text-base text-[#E5E5E5] font-medium list-disc pl-5">
+                            <li>Підвищення продуктивності підготовки до уроків завдяки єдиним контрастним і доступним шаблонам.</li>
+                            <li>Опанування інструментів змішаного навчання, STEM-методик та базового тифлокоментування.</li>
+                            <li>Вільна робота у платформі «Мрія», Microsoft Teams та хмарних освітніх сховищах закладу.</li>
+                        </ul>
+                    </article>
+
+                    <article tabindex="0" data-nav-label="KPI: Батьки" class="nav-target p-7 rounded-2xl bg-[#1A1A1A] border-2 border-[#3A3A3A]">
+                        <h3 class="font-black text-xl sm:text-2xl text-[#FFD600] mb-3">Батьки</h3>
+                        <ul class="space-y-2.5 text-base text-[#E5E5E5] font-medium list-disc pl-5">
+                            <li>Прозора, структурована та своєчасна комунікація з педагогами через єдині хмарні канали.</li>
+                            <li>Зручний доступ до розкладу, рекомендацій і домашніх адаптованих матеріалів без перевантаження.</li>
+                            <li>Активне партнерство з закладом у розвитку цифрових навичок дитини вдома.</li>
+                        </ul>
+                    </article>
+
+                    <article tabindex="0" data-nav-label="KPI: Управління закладом" class="nav-target p-7 rounded-2xl bg-[#1A1A1A] border-2 border-[#3A3A3A]">
+                        <h3 class="font-black text-xl sm:text-2xl text-[#FFD600] mb-3">Управління закладом</h3>
+                        <ul class="space-y-2.5 text-base text-[#E5E5E5] font-medium list-disc pl-5">
+                            <li>Автоматизація управлінських процесів та перехід на доступний електронний документообіг.</li>
+                            <li>Формування єдиного захищеного ІТ-простору з чіткими стандартами цифрової доступності.</li>
+                            <li>Зміцнення іміджу Вигодської спеціальної школи як сучасного інклюзивного цифрового закладу.</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ФУТЕР -->
+    <footer class="bg-[#141414] border-t-2 border-[#FFD600] py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div>
+                <p class="font-black text-base sm:text-lg text-[#FFD600]">
+                    Вигодська спеціальна школа Івано-Франківської обласної ради
+                </p>
+                <p class="text-sm text-[#E5E5E5] font-medium mt-1">
+                    Заступник директора з навчальної роботи (цифрового розвитку) • Управлінський проєкт
+                </p>
+            </div>
+            <button type="button" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="btn-outline px-4 py-2.5 rounded-lg text-sm cursor-pointer">
+                Вгору ↑
+            </button>
+        </div>
+    </footer>
+
+    <!-- НИЖНЯ ФІКСОВАНА ПАНЕЛЬ НАВІГАЦІЇ ПО ЕЛЕМЕНТАХ ТА РОЗДІЛАХ -->
+    <nav aria-label="Навігація по сторінці та елементах" class="fixed bottom-0 left-0 right-0 z-50 bg-[#0A0A0A]/95 border-t-2 border-[#FFD600] px-3 py-2.5 backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <!-- Швидкий перехід до розділів -->
+            <div class="hidden md:flex items-center gap-1.5" role="group" aria-label="Розділи сторінки">
+                <a href="#directions" data-section-link="directions" class="btn-nav-pill px-3 py-1.5 rounded-lg text-xs">Напрями</a>
+                <a href="#tasks" data-section-link="tasks" class="btn-nav-pill px-3 py-1.5 rounded-lg text-xs">13 завдань</a>
+                <a href="#principles" data-section-link="principles" class="btn-nav-pill px-3 py-1.5 rounded-lg text-xs">Тифлопринципи</a>
+                <a href="#roadmap" data-section-link="roadmap" class="btn-nav-pill px-3 py-1.5 rounded-lg text-xs">Дорожня карта</a>
+                <a href="#kpi" data-section-link="kpi" class="btn-nav-pill px-3 py-1.5 rounded-lg text-xs">KPI</a>
+            </div>
+
+            <!-- Індикатор активного елемента -->
+            <div class="text-xs sm:text-sm font-bold text-[#FFF3A1] truncate max-w-[200px] sm:max-w-xs" id="nav-status" aria-live="polite">
+                Елемент 1 із 25
+            </div>
+
+            <!-- Кнопки Попередній / Наступний -->
+            <div class="flex items-center gap-2 ml-auto">
+                <button id="prev-el-btn" type="button" class="btn-outline px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm cursor-pointer">
+                    ← Попередній
+                </button>
+                <button id="next-el-btn" type="button" class="btn-accent px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm cursor-pointer">
+                    Наступний →
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <script>
+        // УСІ 13 ОРИГІНАЛЬНИХ ЗАВДАНЬ ПРОЄКТУ ДОСЛІВНО + ТИФЛОФОКУС ТА УПРАВЛІНСЬКА РЕАЛІЗАЦІЯ
+        const projectTasks = [
+            {
+                id: 1,
+                text: 'упровадження інформаційних технологій в освітню й управлінську діяльність;',
+                typhlo: 'Формування єдиних стандартів цифрової доступності закладу: контрастні шаблони наказів і звітів, спеціалізоване ПЗ для тифлопедагогічної роботи та підтримка екранних зчитувачів у щоденній діяльності.'
+            },
+            {
+                id: 2,
+                text: 'забезпечення автоматизації управління освітнім процесом, електронний документообіг;',
+                typhlo: 'Впровадження доступного електронного документообігу на базі платформи «Мрія» та Microsoft Teams із чіткою структурою таблиць, великим шрифтом і сумісністю зі скрінрідерами.'
+            },
+            {
+                id: 3,
+                text: 'формування єдиного організаційно-навчального інформаційного простору з рівноправним доступом усіх учасників освітнього процесу до інформаційно-освітніх ресурсів;',
+                typhlo: 'Створення централізованого хмарного освітнього середовища, де кожен ресурс має альтернативний формат (збільшений текст, аудіоверсія або скрінрідер-сумісний документ) для рівного доступу всіх учнів.'
+            },
+            {
+                id: 4,
+                text: 'наскрізне та ефективне застосування інформаційно-комунікаційних технологій в освітньому процесі;',
+                typhlo: 'Інтеграція цифрових і тифлотехнічних засобів на кожному уроці: поєднання електронної лупи, голосового супроводу, контрастних презентацій і тактильних моделей.'
+            },
+            {
+                id: 5,
+                text: 'підвищення якості дистанційної онлайн освіти;',
+                typhlo: 'Розробка алгоритмів проведення доступних онлайн-уроків у Microsoft Teams із тифлокоментуванням візуального контенту, асинхронними аудіоінструкціями та контрастними завданнями.'
+            },
+            {
+                id: 6,
+                text: 'зміна формату навчання (впровадження в навчальний процес моделей змішаного навчання, STEM-освіти);',
+                typhlo: 'Упровадження адаптованих моделей змішаного навчання й STEM-проєктів із використанням тактильної графіки, доступного 3D-моделювання та озвучених інтерактивних симуляцій.'
+            },
+            {
+                id: 7,
+                text: "ознайомлення на якісному рівні учнів з сучасними інформаційними технологіями, покращення умов оволодіння учнями уміння здобувати інформацію з різноманітних джерел, обробляти її за допомогою комп'ютерних технологій;",
+                typhlo: 'Цілеспрямоване навчання учнів роботі з клавіатурними комбінаціями, скрінрідерами, програмами збільшення екрана, голосовим введенням та основами безпечного пошуку інформації.'
+            },
+            {
+                id: 8,
+                text: 'застосування віртуальних лабораторій в навчально-виховному процесі, як альтернатива застарілому обладнанню;',
+                typhlo: 'Використання висококонтрастних і озвучених віртуальних лабораторій та симуляторів, які забезпечують безпечне, наочне й доступне вивчення природничо-математичних явищ.'
+            },
+            {
+                id: 9,
+                text: 'підвищення продуктивності праці вчителя та учнів на уроці;',
+                typhlo: 'Автоматизація підготовки роздаткових матеріалів великим шрифтом, шаблонів тестувань і аудіозавдань, що зменшує рутинне навантаження на педагога та економить час учнів.'
+            },
+            {
+                id: 10,
+                text: 'можливість забезпечення уроків та позакласних заходів матеріалами з віддалених джерел, користуючись засобами ІКТ;',
+                typhlo: 'Організований доступ до перевірених освітніх подкастів, аудіолекцій, відеоматеріалів із тифлокоментарями та адаптованих цифрових архівів для уроків і виховних заходів.'
+            },
+            {
+                id: 11,
+                text: 'можливість диференціювати роботу учнів у залежності від рівня підготовки, пізнавальних інтересів, використовуючи сучасні ІТ;',
+                typhlo: 'Індивідуальні освітні траєкторії з гнучким вибором формату подачі (аудіо, збільшений шрифт, інтерактивний тренажер) та темпу виконання відповідно до зорових потреб дитини.'
+            },
+            {
+                id: 12,
+                text: 'забезпечення доступу до електронних навчальних ресурсів, книг, відео та аудіо ресурсів, вивчення мов, відвідування онлайн-бібліотек;',
+                typhlo: 'Формування шкільного каталогу електронних і аудіокниг, озвучених курсів для вивчення іноземних мов та доступних онлайн-бібліотек із зручною навігацією.'
+            },
+            {
+                id: 13,
+                text: 'використання хмарних технологій у роботі з батьками учнів.',
+                typhlo: 'Забезпечення прозорої, лаконічної та структурованої комунікації з батьками через хмарні сервіси, платформу «Мрія» й Teams без інформаційного перевантаження.'
+            }
+        ];
+
+        // Рендер усіх 13 карток одразу відкритими
+        function renderTasks() {
+            const grid = document.getElementById('tasks-grid');
+            grid.innerHTML = '';
+
+            projectTasks.forEach(task => {
+                const numStr = String(task.id).padStart(2, '0');
+                const card = document.createElement('article');
+                card.tabIndex = 0;
+                card.dataset.navLabel = `Завдання ${numStr}`;
+                card.className = 'nav-target flex flex-col justify-between p-6 sm:p-7 rounded-2xl bg-[#1A1A1A] border-2 border-[#3A3A3A]';
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between gap-3 mb-4">
+                            <span class="inline-flex items-center justify-center px-3.5 py-1.5 rounded-lg bg-[#FFD600] text-[#0A0A0A] font-black text-sm tracking-wide">
+                                Завдання ${numStr}
+                            </span>
+                            <span class="text-xs font-bold uppercase tracking-wider text-[#FFF3A1]">
+                                Активний напрям
+                            </span>
+                        </div>
+
+                        <p class="text-base sm:text-lg font-bold text-white leading-relaxed mb-5">
+                            ${task.text}
+                        </p>
+                    </div>
+
+                    <div class="typhlo-block p-4 rounded-r-xl">
+                        <p class="font-black text-xs sm:text-sm uppercase tracking-wide text-[#FFD600] mb-1.5">
+                            Тифлофокус та управлінська реалізація
+                        </p>
+                        <p class="text-sm sm:text-base text-[#E5E5E5] font-medium leading-relaxed">
+                            ${task.typhlo}
+                        </p>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Навігація по всіх цільових елементах (13 завдань + 4 тифлопринципи + 4 етапи + 4 KPI = 25)
+        let navElements = [];
+        let activeIndex = -1;
+
+        function updateNavStatus() {
+            const status = document.getElementById('nav-status');
+            if (!status || navElements.length === 0) return;
+
+            if (activeIndex < 0) {
+                status.textContent = `Всього елементів: ${navElements.length}`;
+                return;
+            }
+            const label = navElements[activeIndex].dataset.navLabel || `Елемент ${activeIndex + 1}`;
+            status.textContent = `${activeIndex + 1} / ${navElements.length} • ${label}`;
+        }
+
+        function setActiveElement(index, shouldScroll = true) {
+            if (navElements.length === 0) return;
+
+            if (index < 0) index = navElements.length - 1;
+            if (index >= navElements.length) index = 0;
+
+            navElements.forEach(el => el.classList.remove('is-active-element'));
+            activeIndex = index;
+            const target = navElements[activeIndex];
+            target.classList.add('is-active-element');
+
+            if (shouldScroll) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                target.focus({ preventScroll: true });
+            }
+            updateNavStatus();
+        }
+
+        // Підсвітка поточного розділу в нижній панелі
+        function setupSectionHighlight() {
+            const sectionLinks = document.querySelectorAll('[data-section-link]');
+            const sections = ['directions', 'tasks', 'principles', 'roadmap', 'kpi']
+                .map(id => document.getElementById(id))
+                .filter(Boolean);
+
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.id;
+                        sectionLinks.forEach(link => {
+                            link.classList.toggle('is-current-section', link.dataset.sectionLink === id);
+                        });
+                    }
+                });
+            }, { threshold: 0.25 });
+
+            sections.forEach(sec => observer.observe(sec));
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderTasks();
+            navElements = Array.from(document.querySelectorAll('.nav-target'));
+            updateNavStatus();
+            setupSectionHighlight();
+
+            // Клік по будь-якій картці робить її активною
+            navElements.forEach((el, idx) => {
+                el.addEventListener('click', () => setActiveElement(idx, false));
+            });
+
+            // Кнопки «← Попередній» / «Наступний →»
+            document.getElementById('prev-el-btn').addEventListener('click', () => {
+                setActiveElement(activeIndex <= 0 ? navElements.length - 1 : activeIndex - 1);
+            });
+            document.getElementById('next-el-btn').addEventListener('click', () => {
+                setActiveElement(activeIndex + 1);
+            });
+
+            // Підтримка клавіш стрілок на клавіатурі
+            document.addEventListener('keydown', (e) => {
+                const tag = document.activeElement ? document.activeElement.tagName : '';
+                if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+
+                if (e.key === 'ArrowRight') {
+                    e.preventDefault();
+                    setActiveElement(activeIndex + 1);
+                } else if (e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    setActiveElement(activeIndex <= 0 ? navElements.length - 1 : activeIndex - 1);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
